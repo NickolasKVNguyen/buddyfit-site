@@ -20,6 +20,11 @@
   .card h2 { font-size:17px; margin:0 0 4px; }
   .card p { margin:0; color:var(--muted); }
   a { color:var(--accent); }
+  .get { margin:36px 0 8px; }
+  .get h2 { font-size:22px; margin:0 0 12px; }
+  .btn { display:block; text-align:center; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; padding:14px 18px; border-radius:12px; margin:10px 0 4px; }
+  @media (prefers-color-scheme: dark) { .btn { color:#0f1f1a; } }
+  .note { color:var(--muted); font-size:14px; margin:0 0 14px; }
   footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:14px; }
   footer a { margin-right:16px; }
 </style>
@@ -31,6 +36,13 @@
   <div class="card"><h2>Challenge your people</h2><p>Start a group, pick a goal, and see who shows up each week.</p></div>
   <div class="card"><h2>Log it your way</h2><p>Track lifts, runs, and walks, on iPhone, Apple Watch, or Android.</p></div>
   <div class="card"><h2>Private by default</h2><p>No ads, no tracking. You choose what your groups can see.</p></div>
+  <section class="get" id="get">
+    <h2>Get the app</h2>
+    <a class="btn" href="https://testflight.apple.com/join/TqyRNzxB">iPhone: join the beta on TestFlight</a>
+    <p class="note">Open this on your iPhone. It asks you to install Apple's free TestFlight app first, then Buddy Fit.</p>
+    <a class="btn" href="https://github.com/NickolasKVNguyen/buddyfit-site/releases/latest/download/BuddyFit.apk">Android: download Buddy Fit</a>
+    <p class="note">Open this on your Android phone, then open the downloaded file. If Android asks, tap Settings and allow installs from your browser.</p>
+  </section>
   <footer>
     <a href="https://nickolaskvnguyen.github.io/buddyfit-legal/docs/privacy.html">Privacy</a>
     <a href="https://nickolaskvnguyen.github.io/buddyfit-legal/docs/terms.html">Terms</a>
