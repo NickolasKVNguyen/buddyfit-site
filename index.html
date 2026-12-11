@@ -1,118 +1,216 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buddy Fit: fitness challenges with friends</title>
-<meta name="description" content="Buddy Fit turns everyday movement into friendly group challenges. Consistency beats intensity.">
-<meta property="og:title" content="Buddy Fit">
-<meta property="og:description" content="Fitness challenges with friends and family. Consistency beats intensity.">
-<meta property="og:image" content="https://buddyfitchallenge.com/img/crew.jpg">
-<meta name="theme-color" content="#FFFAF6">
-<style>
-  :root { --canvas:#FFFAF6; --surface:#FFFFFF; --text:#1D1A22; --muted:#6A6470; --border:#EFE6DE;
-          --energy:#E8541E; --fill:#D9480F; --social:#1F7AE0; }
-  @media (prefers-color-scheme: dark) {
-    :root { --canvas:#1D1A22; --surface:#292530; --text:#F5F2F7; --muted:#B3ADB8; --border:#3A3542;
-            --energy:#FF7A45; --social:#66AEFF; }
-  }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--canvas); color:var(--text);
-    font:17px/1.55 ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
-  header { display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
-  .logo { font-weight:800; font-size:20px; letter-spacing:-0.3px; color:var(--text); text-decoration:none; }
-  .logo span { color:var(--energy); }
-  .nav-cta { background:var(--fill); color:#fff; text-decoration:none; font-weight:700; font-size:15px; padding:9px 16px; border-radius:999px; }
-  .hero { display:grid; grid-template-columns:1.05fr 1fr; gap:40px; align-items:center; padding:28px 0 56px; }
-  .pill { display:inline-block; background:var(--fill); color:#fff; font-weight:800; font-size:13px; letter-spacing:0.6px;
-    text-transform:uppercase; padding:6px 12px; border-radius:999px; }
-  h1 { font-size:clamp(38px, 6vw, 58px); line-height:1.04; letter-spacing:-1.2px; margin:16px 0 14px; font-weight:800; }
-  .lead { color:var(--muted); font-size:19px; margin:0 0 26px; max-width:30em; }
-  .ctas { display:flex; gap:12px; flex-wrap:wrap; }
-  .btn { display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:700; padding:14px 20px; border-radius:14px; }
-  .btn.primary { background:var(--fill); color:#fff; }
-  .btn.secondary { background:var(--surface); color:var(--text); border:1px solid var(--border); }
-  .hero img { width:100%; border-radius:28px; display:block; box-shadow:0 20px 50px rgba(80,40,120,0.18); }
-  .tagline { text-align:center; font-weight:800; font-size:clamp(26px,4vw,36px); letter-spacing:-0.6px; margin:16px 0 8px; }
-  .tagline span { color:var(--energy); }
-  .sub { text-align:center; color:var(--muted); margin:0 auto 32px; max-width:34em; }
-  .shots { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; }
-  .shots img { width:100%; border-radius:22px; display:block; border:1px solid var(--border); }
-  .facts { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin:48px 0; }
-  .fact { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; }
-  .fact h3 { margin:0 0 6px; font-size:18px; }
-  .fact p { margin:0; color:var(--muted); font-size:16px; }
-  .get { background:var(--surface); border:1px solid var(--border); border-radius:28px; padding:32px; margin:0 0 48px;
-    display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-  .get h2 { grid-column:1/-1; margin:0; font-size:30px; letter-spacing:-0.5px; }
-  .get .btn { width:100%; justify-content:center; }
-  .note { color:var(--muted); font-size:14px; margin:10px 2px 0; }
-  footer { border-top:1px solid var(--border); padding:20px 0 40px; color:var(--muted); font-size:14px; display:flex; gap:18px; flex-wrap:wrap; }
-  footer a { color:var(--muted); }
-  @media (max-width:820px) {
-    .hero { grid-template-columns:1fr; gap:28px; padding-top:8px; }
-    .shots { grid-template-columns:repeat(4, 72%); overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; }
-    .shots img { scroll-snap-align:start; }
-    .facts, .get { grid-template-columns:1fr; }
-    .get { padding:24px; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FFFAF6">
+  <title>Buddy Fit — Fitness with friends</title>
+  <meta name="description" content="A little family competition for every generation. Everyone works toward their own weekly goal, from the kids to the grandparents.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Buddy Fit">
+  <meta property="og:description" content="A little family competition. For every generation. From the kids to the grandparents, everyone works toward their own weekly goal.">
+  <meta property="og:url" content="https://buddyfitchallenge.com/">
+  <meta property="og:image" content="https://buddyfitchallenge.com/img/crew.jpg">
+  <meta property="og:image:alt" content="The colorful Buddy Fit crew of clay-style Buddy characters.">
+  <link rel="canonical" href="https://buddyfitchallenge.com/">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #FFFAF6;
+      --card: #FFFFFF;
+      --text: #1D1A22;
+      --muted: #6A6470;
+      --border: #EFE6DE;
+      --accent: #E8541E;
+      --button: #D9480F;
+      --blue: #345D85;
+      --tint: #FFF0E7;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-underline-offset: 4px; }
+    img { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { font-weight: 800; letter-spacing: -.035em; line-height: 1.12; text-wrap: balance; }
+    h1 { max-width: 620px; font-size: clamp(2.8rem, 5.6vw, 4.7rem); }
+    h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+    h3 { font-size: 1.15rem; letter-spacing: -.02em; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
+    .accent { color: var(--accent); }
+    .section { padding-block: 48px; }
+    .section-heading { max-width: 670px; margin-bottom: 28px; }
+    .section-heading p { margin-top: 14px; color: var(--muted); font-size: 1.05rem; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+    .skip-link { position: absolute; left: 20px; top: -100px; z-index: 10; padding: 12px 18px; border-radius: 14px; background: var(--card); }
+    .skip-link:focus { top: 12px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 13px 22px; border: 1px solid transparent; border-radius: 16px; background: var(--button); color: #FFF; font-size: 1rem; font-weight: 750; line-height: 1.4; text-align: center; text-decoration: none; box-shadow: 0 3px 0 #BD3F0D; transition: transform .18s ease, box-shadow .18s ease; }
+    .button:hover { transform: translateY(-1px); box-shadow: 0 4px 0 #BD3F0D; }
+    .button:active { transform: translateY(2px); box-shadow: 0 1px 0 #BD3F0D; }
+    .button.secondary { background: #EDF2F7; color: var(--blue); box-shadow: none; }
+    .site-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-size: 1.5rem; font-weight: 850; letter-spacing: -.04em; text-decoration: none; white-space: nowrap; }
+    .app-icon { width: 38px; height: 38px; border-radius: 11px; }
+    .site-header .button { min-height: 44px; padding: 10px 17px; border-radius: 999px; font-size: .875rem; }
+    .hero { display: grid; align-items: center; gap: 32px; padding-block: 28px 60px; }
+    .eyebrow { display: inline-block; margin-bottom: 20px; padding: 6px 11px; border-radius: 999px; background: var(--tint); color: #A3340C; font-size: .8rem; font-weight: 800; letter-spacing: .06em; }
+    .hero-lead { max-width: 470px; margin-top: 22px; color: var(--muted); font-size: 1.1rem; }
+    .hero-actions { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 470px; margin-top: 26px; }
+    .hero-actions .button { min-height: 54px; }
+    .hero-image { position: relative; isolation: isolate; margin: 0; padding: 8px; border: 1px solid var(--border); border-radius: 28px; background: var(--card); }
+    .hero-image::before { position: absolute; z-index: -1; inset: 12% 4% 4%; border-radius: 50%; background: #F6AE77; opacity: .16; filter: blur(40px); content: ""; pointer-events: none; }
+    .hero-image img { width: 100%; aspect-ratio: 1080 / 1120; object-fit: cover; border-radius: 21px; }
+    .how-section { border-block: 1px solid var(--border); background: rgb(255 255 255 / 38%); }
+    .swipe-hint { margin: -8px 0 18px; color: var(--muted); font-size: .875rem; }
+    .screenshots { display: grid; grid-auto-flow: column; grid-auto-columns: 76%; gap: 18px; margin: 0; padding: 5px 5px 20px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 5px; scrollbar-width: thin; scrollbar-color: var(--accent) var(--border); }
+    .screenshots li { min-width: 0; scroll-snap-align: start; }
+    .shot { margin: 0; }
+    .shot img { width: 100%; aspect-ratio: 1206 / 2622; object-fit: contain; object-position: center; border: 1px solid var(--border); border-radius: 24px; background: var(--card); box-shadow: 0 4px 16px rgb(29 26 34 / 4%); }
+    .shot figcaption { padding-top: 14px; font-size: .875rem; font-weight: 650; text-align: center; }
+    .games { display: grid; gap: 12px; }
+    .game { display: grid; grid-template-columns: 42px 1fr; gap: 7px 14px; align-content: start; padding: 22px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); }
+    .game-icon { display: grid; place-items: center; grid-row: span 2; width: 42px; height: 42px; border-radius: 14px; background: #EDF2F7; color: var(--blue); }
+    .game-icon svg { width: 23px; height: 23px; }
+    .game h3 { padding-top: 3px; }
+    .game p { grid-column: 2; color: var(--muted); font-size: .95rem; }
+    .get-panel { padding: 26px; border: 1px solid var(--border); border-radius: 28px; background: var(--card); }
+    .get-panel .section-heading { margin-bottom: 26px; }
+    .downloads { display: grid; gap: 26px; }
+    .download { display: grid; grid-template-rows: minmax(64px, auto) auto; gap: 15px; min-width: 0; }
+    .download .button { width: 100%; min-height: 64px; padding: 14px 16px; font-size: 1rem; }
+    .download p { color: var(--muted); font-size: .9rem; }
+    .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 16px; padding-block: 24px 32px; border-top: 1px solid var(--border); color: var(--muted); font-size: .875rem; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { display: inline-block; padding-block: 8px; }
+    .site-footer p { padding-block: 8px; }
+    @media (min-width: 600px) {
+      .wrap { width: min(1080px, calc(100% - 64px)); }
+      .section { padding-block: 60px; }
+      .games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .screenshots { grid-auto-columns: 43%; }
+      .hero-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .downloads { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; row-gap: 15px; }
+      .download { grid-row: span 2; grid-template-rows: subgrid; }
+      .get-panel { padding: 36px; }
+    }
+    @media (min-width: 900px) {
+      .site-header { padding-block: 26px; }
+      .hero { grid-template-columns: 1.1fr 1fr; gap: 48px; padding-block: 46px 76px; }
+      .screenshots { grid-auto-flow: initial; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; overflow: visible; }
+      .swipe-hint { display: none; }
+      .games { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .game:last-child { grid-column: span 3; grid-template-columns: 42px 160px 1fr; align-items: center; }
+      .game:last-child .game-icon { grid-row: auto; }
+      .game:last-child p { grid-column: auto; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal.is-pending { opacity: 0; transform: translateY(14px); }
+      .reveal { transition: opacity .5s ease, transform .5s ease; transition-delay: var(--delay, 0ms); }
+      .game:nth-child(3n + 2) { --delay: 45ms; }
+      .game:nth-child(3n) { --delay: 90ms; }
+      .hero-image::before { animation: warm-light 8s ease-in-out infinite alternate; }
+      @keyframes warm-light { from { opacity: .12; } to { opacity: .24; } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .button:hover, .button:active { transform: none; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a class="logo" href="/">Buddy <span>Fit</span></a>
-    <a class="nav-cta" href="#get">Get the app</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="logo" href="./" aria-label="Buddy Fit home"><img class="app-icon" src="data:image/jpeg;base64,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" width="38" height="38" alt=""><span>Buddy <span class="accent">Fit</span></span></a>
+    <a class="button" href="#get">Get the app</a>
   </header>
-
-  <section class="hero">
-    <div>
-      <span class="pill">Fitness with friends</span>
-      <h1>Beginners can beat gym rats.</h1>
-      <p class="lead">Buddy Fit scores everyone on their own consistency, not on who lifts the most. Show up, keep your streak, and grow your Buddy with your friends and family.</p>
-      <div class="ctas">
-        <a class="btn primary" href="#get">Get Buddy Fit</a>
-        <a class="btn secondary" href="#how">See how it works</a>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow">FITNESS WITH FAMILY</span>
+        <h1 id="hero-title">A little family competition. For every generation.</h1>
+        <p class="hero-lead">From the kids to the grandparents, everyone competes against their own weekly goal—so Grandma’s walks can put her at the top.</p>
+        <div class="hero-actions">
+          <a class="button" href="#get">Get Buddy Fit</a>
+          <a class="button secondary" href="#how">See how it works</a>
+        </div>
       </div>
-    </div>
-    <img src="img/crew.jpg" alt="The Buddy Fit buddies waving together">
-  </section>
-
-  <section id="how">
-    <p class="tagline">Consistency <span>beats</span> intensity.</p>
-    <p class="sub">A walk, a run, a lift, or a yoga class. Every workout counts, and rest days keep your streak safe.</p>
-    <div class="shots">
-      <img src="img/shot-1.jpg" alt="Home screen with your Buddy, Train and Nudge buttons">
-      <img src="img/shot-2.jpg" alt="Group leaderboard scored on weekly consistency">
-      <img src="img/shot-3.jpg" alt="Group bingo board">
-      <img src="img/shot-4.jpg" alt="Buddy room with accessories">
-    </div>
-  </section>
-
-  <section class="facts">
-    <div class="fact"><h3>Fair for everyone</h3><p>Leaderboards rank how often you show up against your own goal, so beginners have a real shot.</p></div>
-    <div class="fact"><h3>Games with your crew</h3><p>Bingo, duels and weekly challenges turn daily moves into something to play together.</p></div>
-    <div class="fact"><h3>No ads, no tracking</h3><p>You choose what your groups see. Your data is never sold.</p></div>
-  </section>
-
-  <section class="get" id="get">
-    <h2>Get the app</h2>
-    <div>
-      <a class="btn primary" href="https://testflight.apple.com/join/TqyRNzxB">iPhone: join the beta</a>
-      <p class="note">Open this on your iPhone. It asks you to install Apple's free TestFlight app first, then Buddy Fit.</p>
-    </div>
-    <div>
-      <a class="btn primary" href="https://github.com/NickolasKVNguyen/buddyfit-site/releases/latest/download/BuddyFit.apk">Android: download</a>
-      <p class="note">Open this on your Android phone, then open the downloaded file. If Android asks, allow installs from your browser.</p>
-    </div>
-  </section>
-
-  <footer>
-    <span>© 2026 Buddy Fit</span>
-    <a href="https://nickolaskvnguyen.github.io/buddyfit-legal/docs/privacy.html">Privacy</a>
-    <a href="https://nickolaskvnguyen.github.io/buddyfit-legal/docs/terms.html">Terms</a>
+      <figure class="hero-image">
+        <img src="img/crew.jpg" alt="A crew of colorful, cute 3D clay-style Buddy characters." fetchpriority="high" decoding="async">
+      </figure>
+    </section>
+    <section class="section how-section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <h2 id="how-title">Consistency <span class="accent">beats</span> intensity.</h2>
+          <p>Walk, run, lift, or yoga. Every workout counts, and rest days keep your streak safe.</p>
+        </div>
+        <p class="swipe-hint">Swipe through the app</p>
+        <ul class="screenshots" tabindex="0" aria-label="App screenshots; scroll horizontally to explore">
+          <li><figure class="shot"><img src="img/shot-1.jpg?v=build84-live-20261209" alt="Buddy Fit Home screen." loading="lazy" decoding="async"><figcaption>Home</figcaption></figure></li>
+          <li><figure class="shot"><img src="img/shot-2.jpg?v=build84-live-20261209" alt="Buddy Fit example group with four distinct members: Alex, Riley, Sam, and Jamie." loading="lazy" decoding="async"><figcaption>Group leaderboard · example group</figcaption></figure></li>
+          <li><figure class="shot"><img src="img/shot-3.jpg?v=build84-live-20261209" alt="Buddy Fit cooperative Bingo game screen." loading="lazy" decoding="async"><figcaption>Bingo · example game</figcaption></figure></li>
+          <li><figure class="shot"><img src="img/shot-4.jpg?v=build84-live-20261209" alt="Buddy Fit Buddy room screen with a personal Buddy character." loading="lazy" decoding="async"><figcaption>Buddy room</figcaption></figure></li>
+        </ul>
+      </div>
+    </section>
+    <section class="section wrap" aria-labelledby="games-title">
+      <div class="section-heading reveal">
+        <h2 id="games-title">7 group games</h2>
+        <p>Get the family together, split into teams, or pair up for Weekly Duels.</p>
+      </div>
+      <div class="games">
+        <article class="game reveal"><span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v7m-3-4 6 6m5-9v7m-3-4 6 6M6 20l6-6 6 6"/></svg></span><h3>Weekly Duels</h3><p>A new one-on-one every week.</p></article>
+        <article class="game reveal"><span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 4 4 5-7 5 7 4-4-2 12H5L3 7Z"/><path d="M5 16h14"/></svg></span><h3>King of the Hill</h3><p>Best day takes the crown; your buddy wears it until someone steals it.</p></article>
+        <article class="game reveal"><span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h8v9a4 4 0 0 1-8 0V5ZM8 7H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4M12 18v3m-4 0h8"/></svg></span><h3>Knockout</h3><p>Lowest week is knocked out, one comeback each, last one standing wins.</p></article>
+        <article class="game reveal"><span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 9l-2 3 2 3m18-6 2 3-2 3M8 8v8m8-8v8"/></svg></span><h3>Tug of War</h3><p>Two teams, every workout pulls the rope your way.</p></article>
+        <article class="game reveal"><span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3c1 5-5 6-3 10 2-1 3-3 4-4 3 3 5 6 3 9-2 4-9 4-11 0C3 12 9 10 8 7c2 0 3 2 3 3 2-2 3-5 2-7Z"/></svg></span><h3>Bonfire</h3><p>Build a shared fire; each active day adds a log.</p></article>
+        <article class="game reveal"><span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V3m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0"/></svg></span><h3>Relay</h3><p>Pass the baton when you finish your lap.</p></article>
+        <article class="game reveal"><span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/></svg></span><h3>Bingo</h3><p>Fill the card together; one workout completes one square.</p></article>
+      </div>
+    </section>
+    <section class="section wrap" id="get" aria-labelledby="get-title">
+      <div class="get-panel reveal">
+        <div class="section-heading"><h2 id="get-title">Get the app</h2></div>
+        <div class="downloads">
+          <div class="download"><a class="button" href="https://testflight.apple.com/join/TqyRNzxB" aria-describedby="iphone-note" aria-label="Download Buddy Fit for iPhone">Download for iPhone</a><p id="iphone-note">Open this on your iPhone. It asks you to install Apple's free TestFlight app first, then Buddy Fit.</p></div>
+          <div class="download"><a class="button" href="https://github.com/NickolasKVNguyen/buddyfit-site/releases/latest/download/BuddyFit.apk" aria-describedby="android-note" aria-label="Download Buddy Fit for Android">Download for Android</a><p id="android-note">Open this on your Android phone, then open the downloaded file. If Android asks, allow installs from your browser.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer wrap">
+    <p>© 2026 Buddy Fit</p>
+    <nav class="footer-links" aria-label="Legal"><a href="https://nickolaskvnguyen.github.io/buddyfit-legal/docs/privacy.html">Privacy</a><a href="https://nickolaskvnguyen.github.io/buddyfit-legal/docs/terms.html">Terms</a></nav>
   </footer>
-</div>
+  <script>
+    // Content stays visible without JavaScript or when reduced motion is requested.
+    (() => {
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (motion.matches || !('IntersectionObserver' in window)) return;
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('is-pending');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(element => {
+        // Only animate content below the initial viewport.
+        if (element.getBoundingClientRect().top >= window.innerHeight) {
+          element.classList.add('is-pending');
+          observer.observe(element);
+        }
+      });
+      motion.addEventListener('change', event => {
+        if (event.matches) {
+          observer.disconnect();
+          document.querySelectorAll('.is-pending').forEach(element => element.classList.remove('is-pending'));
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
